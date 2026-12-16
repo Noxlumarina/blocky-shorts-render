@@ -1,0 +1,31 @@
+name: Render 5s Street Test
+
+on:
+  push:
+    paths:
+      - 'test/render_street.py'
+      - '.github/workflows/street-test.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install render tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-pil ffmpeg
+      - name: Render 5 seconds
+        run: |
+          python3 test/render_street.py
+          ffmpeg -y -framerate 30 -i test-output/frame_%04d.png -c:v libx264 -pix_fmt yuv420p -movflags +faststart -an street-test-9x16.mp4
+      - name: Upload MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: street-test-9x16
+          path: street-test-9x16.mp4
+          retention-days: 14
