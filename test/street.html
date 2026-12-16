@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#79b9ef}canvas{display:block}</style></head><body>
+<script type="module">
+import * as THREE from 'three';
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x83c4f7); scene.fog=new THREE.Fog(0x83c4f7,35,105);
+const camera=new THREE.PerspectiveCamera(48,9/16,.1,180); camera.position.set(0,5.1,13.8); camera.lookAt(0,2.1,-1.2);
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); renderer.setSize(720,1280); renderer.setPixelRatio(1); renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap; renderer.outputColorSpace=THREE.SRGBColorSpace; document.body.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff,0x71845e,2.0)); const sun=new THREE.DirectionalLight(0xffffff,2.2); sun.position.set(-8,16,9); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); sun.shadow.camera.left=-24;sun.shadow.camera.right=24;sun.shadow.camera.top=30;sun.shadow.camera.bottom=-20;scene.add(sun);
+const mat=c=>new THREE.MeshStandardMaterial({color:c,roughness:1,metalness:0});
+const grass=mat(0x66a85b),road=mat(0x555e68),sidewalk=mat(0xc4c3ad),white=mat(0xe9dda5),houseA=mat(0xe9c98e),houseB=mat(0xc4d9e2),roof=mat(0x98513d),windowM=mat(0x4f9bc4),door=mat(0x765139);
+function cube(parent,w,h,d,m,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;}
+cube(scene,100,.2,120,grass,0,-.16,-35); cube(scene,8,.12,95,road,0,-.02,-34);cube(scene,3,.14,95,sidewalk,-5.5,.0,-34);cube(scene,3,.14,95,sidewalk,5.5,.0,-34);
+for(let z=5;z>-75;z-=10) cube(scene,.18,.04,3.3,white,0,.06,z);
+for(const side of [-1,1]) for(let i=0;i<7;i++){const z=5-i*10.5,x=side*(7.1+(i%2)*1.2),h=4.2+(i%3)*.55,w=4.3,hm=i%2?houseA:houseB;cube(scene,w,h,4.2,hm,x,h/2,z);cube(scene,w+1.1,.55,5,roof,x,h+.22,z);cube(scene,1.15,1.45,.12,windowM,x-.85,1.9,z+2.16);cube(scene,1.15,1.45,.12,windowM,x+.85,1.9,z+2.16);cube(scene,.9,2,.14,door,x,.98,z+2.18);}
+const avatar=new THREE.Group();scene.add(avatar);avatar.position.set(0,0,1.8);
+const skin=mat(0xc58c5c),shirt=mat(0xd9d9d9),shorts=mat(0x16a6a0),hair=mat(0xe87524),shoe=mat(0x303844),black=mat(0x222831);
+cube(avatar,1.25,1.45,.62,shirt,0,2.25,0);cube(avatar,1.28,.72,.65,shorts,0,1.18,0);cube(avatar,.36,.28,.36,skin,0,3.1,0);cube(avatar,1.12,1.12,1.02,skin,0,3.83,0);
+cube(avatar,.11,.13,.035,black,-.23,3.91,-.53);cube(avatar,.11,.13,.035,black,.23,3.91,-.53);cube(avatar,.28,.045,.04,black,0,3.62,-.54);
+cube(avatar,1.16,.24,1.05,hair,0,4.48,.02);cube(avatar,.28,.38,.3,hair,-.38,4.65,.05);cube(avatar,.3,.45,.3,hair,.02,4.7,.04);cube(avatar,.28,.34,.3,hair,.39,4.62,.04);
+const arms=[],legs=[];
+for(const s of [-1,1]){const a=new THREE.Group();a.position.set(s*.82,2.82,0);avatar.add(a);cube(a,.42,1.18,.46,skin,0,-.52,0);cube(a,.46,.3,.49,shirt,0,-.12,0);arms.push(a);const l=new THREE.Group();l.position.set(s*.34,.82,0);avatar.add(l);cube(l,.48,.9,.52,shorts,0,-.38,0);cube(l,.48,.9,.52,shoe,0,-1.22,-.03);legs.push(l);}
+window.renderFrame=n=>{const t=n/30;avatar.position.z=1.8-t*1.15;avatar.position.y=Math.abs(Math.sin(t*Math.PI*2))*.055;arms[0].rotation.x=Math.sin(t*Math.PI*2*1.2)*.48;arms[1].rotation.x=-Math.sin(t*Math.PI*2*1.2)*.48;legs[0].rotation.x=-Math.sin(t*Math.PI*2*1.2)*.48;legs[1].rotation.x=Math.sin(t*Math.PI*2*1.2)*.48;renderer.render(scene,camera);return renderer.domElement.toDataURL('image/png');};
+window.renderFrame(0);window.ready=true;
+</script></body></html>
