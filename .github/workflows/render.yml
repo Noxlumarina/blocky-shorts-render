@@ -1,0 +1,70 @@
+name: Render Blocky Short
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PROJECT: projects/lonely-power
+  CHROME_PATH: /usr/bin/chromium
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Extract project package
+        run: |
+          test -f Blocky-Shorts-Cloud-Render.zip
+          unzip -q Blocky-Shorts-Cloud-Render.zip -d /tmp/blocky-package
+          cp -a /tmp/blocky-package/blocky-cloud-package/. .
+          test -f scripts/render.mjs
+          test -f "$PROJECT/story.json"
+
+      - name: Install rendering dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y chromium ffmpeg python3-numpy
+          node --version
+          chromium --version
+          ffmpeg -version | head -1
+          python3 -c 'import numpy; print("NumPy", numpy.__version__)'
+
+      - name: Validate storyboard
+        run: |
+          python3 scripts/bs.py estimate "$PROJECT"
+          node scripts/render.mjs check "$PROJECT"
+
+      - name: Render frames (resumable)
+        shell: bash
+        run: |
+          set -euo pipefail
+          while true; do
+            output="$(node scripts/render.mjs frames "$PROJECT" --budget 240 --workers 2 2>&1)" || { echo "$output"; exit 1; }
+            echo "$output"
+            if grep -q 'DONE: all .* frames rendered' <<< "$output"; then
+              break
+            fi
+            if ! grep -q 'PAUSED after' <<< "$output"; then
+              echo 'Renderer stopped without a resumable pause or completion.'
+              exit 1
+            fi
+          done
+
+      - name: Assemble MP4
+        run: python3 scripts/bs.py finish "$PROJECT"
+
+      - name: Upload MP4 and preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: lonely-power-video
+          path: |
+            projects/lonely-power/out/*.mp4
+            projects/lonely-power/build/preview/sheet.jpg
+          if-no-files-found: error
+          retention-days: 14
