@@ -1,0 +1,96 @@
+name: Render Night Curfew Short
+
+on:
+  push:
+    paths:
+      - "stories/night-curfew.json"
+      - ".github/workflows/render-night-curfew.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PROJECT: projects/night-curfew
+  CHROME_PATH: /usr/bin/chromium
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Extract Three.js renderer
+        run: |
+          test -f Blocky-Shorts-Cloud-Render.zip
+          unzip -q Blocky-Shorts-Cloud-Render.zip -d /tmp/blocky-package
+          cp -a /tmp/blocky-package/blocky-cloud-package/. .
+          mkdir -p "$PROJECT/audio"
+
+      - name: Install rendering dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y chromium ffmpeg python3-numpy espeak
+          chromium --version
+          ffmpeg -version | head -1
+
+      - name: Apply night-creature face and storyboard
+        run: |
+          cp stories/night-curfew.json "$PROJECT/story.json"
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("engine/js/faces.js")
+          s = p.read_text()
+          old = "  blank: { eyes: 'tiny', brows: 'none', mouth: 'flat' },"
+          new = old + "\n  eyeless: { eyes: 'none', brows: 'none', mouth: 'wavy' },"
+          assert old in s, "Could not find expression insertion point"
+          s = s.replace(old, new, 1)
+          old = "  switch (type) {\n    case 'dot': dot(); break;"
+          new = "  switch (type) {\n    case 'none': break;\n    case 'dot': dot(); break;"
+          assert old in s, "Could not find eye renderer insertion point"
+          s = s.replace(old, new, 1)
+          p.write_text(s)
+          PY
+
+      - name: Generate narration and align captions
+        run: |
+          espeak -v en-us -s 145 -p 38 -a 175 -g 5 -w "$PROJECT/audio/vo-source.wav" "In this town, there's one rule everyone follows. Never go outside after 10 PM. Because every night, exactly at 10, something comes out of the forest. They're blind. They have no eyes. But their hearing is terrifying. They can hear footsteps from streets away, even someone's breathing. One night, my sister suddenly opened the front door and walked outside. I checked the clock. 9:59 PM. I ran after her, desperately trying to bring her back. Then the clock struck 10. A strange sound came from behind the trees. My sister stopped moving. I grabbed her hand and whispered, don't breathe. But then she turned toward me. And whispered, you shouldn't have followed me. I'm not your sister."
+          ffmpeg -y -v error -i "$PROJECT/audio/vo-source.wav" -filter:a atempo=1.40 "$PROJECT/audio/vo.wav"
+          python3 scripts/bs.py align "$PROJECT"
+
+      - name: Validate storyboard
+        run: |
+          node scripts/render.mjs check "$PROJECT"
+
+      - name: Build preview sheet
+        run: |
+          node scripts/render.mjs preview "$PROJECT" --every 2 --scale 0.25 --cols 5
+
+      - name: Render all frames
+        shell: bash
+        run: |
+          set -euo pipefail
+          while true; do
+            output="$(node scripts/render.mjs frames "$PROJECT" --budget 240 --workers 2 2>&1)" || { echo "$output"; exit 1; }
+            echo "$output"
+            if grep -q 'DONE: all .* frames rendered' <<< "$output"; then break; fi
+            if ! grep -q 'PAUSED after' <<< "$output"; then
+              echo 'Renderer stopped without a resumable pause or completion.'
+              exit 1
+            fi
+          done
+
+      - name: Assemble and verify MP4
+        run: python3 scripts/bs.py finish "$PROJECT"
+
+      - name: Upload MP4 and preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: night-curfew-short
+          path: |
+            projects/night-curfew/out/*.mp4
+            projects/night-curfew/build/preview/sheet.jpg
+          if-no-files-found: error
+          retention-days: 14
