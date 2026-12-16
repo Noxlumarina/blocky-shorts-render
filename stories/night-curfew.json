@@ -1,0 +1,811 @@
+{
+  "title": "Never Outside After 10 PM",
+  "logline": "A brother follows his sister past the town curfew and discovers she may not be his sister at all.",
+  "fps": 30,
+  "width": 720,
+  "height": 1280,
+  "lead": 0.25,
+  "tail": 0.8,
+  "style": {
+    "caption": {
+      "size": 48,
+      "y": 0.72,
+      "anim": "pop",
+      "uppercase": false,
+      "color": "#ffffff",
+      "highlight": "#ffdc1f",
+      "stroke": 8
+    },
+    "captions": true,
+    "clapBursts": false,
+    "saturate": 0.92,
+    "contrast": 1.08,
+    "brightness": 1.12,
+    "vignette": 0.35,
+    "progress": false
+  },
+  "cast": {
+    "hero": {
+      "preset": "boy",
+      "skin": "#c58c5c",
+      "shirt": "#142b4b",
+      "shirtDesign": "hoodie",
+      "accent": "#243e60",
+      "pants": "#171b27",
+      "bottom": "pants",
+      "shoes": "#f3f3f3",
+      "sleeves": "long",
+      "hair": "short",
+      "hairColor": "#21180f",
+      "expr": "nervous"
+    },
+    "sister": {
+      "preset": "girl",
+      "skin": "#e5b68f",
+      "shirt": "#7651a8",
+      "shirtDesign": "plain",
+      "pants": "#272c45",
+      "bottom": "pants",
+      "shoes": "#eeeeee",
+      "sleeves": "long",
+      "hair": "long",
+      "hairColor": "#24180f",
+      "expr": "happy"
+    },
+    "creature": {
+      "preset": "villain",
+      "skin": "#454c49",
+      "shirt": "#101214",
+      "shirtDesign": "plain",
+      "pants": "#111315",
+      "bottom": "pants",
+      "shoes": "#08090a",
+      "sleeves": "long",
+      "hair": "bald",
+      "cape": "#08090a",
+      "expr": "eyeless"
+    }
+  },
+  "shots": [
+    {
+      "set": "street",
+      "mood": "night",
+      "lines": [
+        "In this town,",
+        "there's one rule",
+        "everyone follows."
+      ],
+      "cast": {
+        "hero": {
+          "at": [
+            -1.5,
+            0,
+            8
+          ],
+          "expr": "nervous",
+          "do": [
+            {
+              "do": "walk",
+              "at": 0.1,
+              "to": [
+                -0.5,
+                0,
+                8
+              ],
+              "dur": 1
+            },
+            {
+              "do": "look",
+              "at": "everyone follows.",
+              "dur": 0.6
+            }
+          ]
+        }
+      },
+      "camera": {
+        "on": "hero",
+        "shot": "wide",
+        "move": "push"
+      },
+      "fx": [
+        {
+          "title": {
+            "text": "THE CURFEW",
+            "style": "banner"
+          },
+          "at": "there's one rule",
+          "dur": 1
+        }
+      ]
+    },
+    {
+      "set": "street",
+      "mood": "night",
+      "lines": [
+        "Never go outside",
+        "after 10 PM."
+      ],
+      "cast": {
+        "hero": {
+          "at": [
+            -1.2,
+            0,
+            8
+          ],
+          "expr": "scared",
+          "do": [
+            {
+              "do": "point",
+              "dir": "up",
+              "at": 0.2,
+              "dur": 0.55
+            },
+            {
+              "do": "look",
+              "at": "after 10 PM.",
+              "dur": 0.7
+            }
+          ]
+        }
+      },
+      "camera": {
+        "on": "hero",
+        "shot": "medium",
+        "move": "crash",
+        "angle": "low"
+      },
+      "fx": [
+        {
+          "title": {
+            "text": "10:00 PM = STAY INSIDE",
+            "style": "banner"
+          },
+          "at": "after 10 PM.",
+          "dur": 1
+        },
+        {
+          "punch": 0.16,
+          "at": "after 10 PM."
+        }
+      ]
+    },
+    {
+      "set": "farm",
+      "mood": "night",
+      "lines": [
+        "Because every night,",
+        "exactly at 10,",
+        "something comes out of the forest."
+      ],
+      "cast": {
+        "creature": {
+          "at": [
+            0,
+            0,
+            -2
+          ],
+          "expr": "eyeless",
+          "do": [
+            {
+              "do": "walk",
+              "at": "exactly at 10,",
+              "to": [
+                0,
+                0,
+                6.8
+              ],
+              "dur": 1.7
+            },
+            {
+              "do": "look",
+              "at": "something comes out of the forest.",
+              "dur": 0.6
+            }
+          ]
+        }
+      },
+      "camera": {
+        "on": "creature",
+        "shot": "full",
+        "angle": "low",
+        "move": "track-right"
+      },
+      "fx": [
+        {
+          "shake": 0.1,
+          "at": "exactly at 10,"
+        },
+        {
+          "sfx": "grr",
+          "at": "something comes out of the forest."
+        }
+      ]
+    },
+    {
+      "set": "farm",
+      "mood": "night",
+      "lines": [
+        "They're blind.",
+        "They have no eyes.",
+        "But their hearing is terrifying."
+      ],
+      "cast": {
+        "creature": {
+          "at": [
+            0,
+            0,
+            6.8
+          ],
+          "expr": "eyeless",
+          "do": [
+            {
+              "do": "turn",
+              "at": "They have no eyes.",
+              "to": "right",
+              "dur": 0.6
+            },
+            {
+              "do": "look",
+              "at": "But their hearing is terrifying.",
+              "dur": 0.7
+            }
+          ]
+        }
+      },
+      "camera": {
+        "on": "creature",
+        "shot": "close",
+        "angle": "low",
+        "move": "push"
+      },
+      "fx": [
+        {
+          "punch": 0.18,
+          "at": "no eyes."
+        },
+        {
+          "glint": "creature",
+          "at": "terrifying."
+        }
+      ]
+    },
+    {
+      "set": "street",
+      "mood": "night",
+      "lines": [
+        "They can hear footsteps",
+        "from streets away...",
+        "even someone's breathing."
+      ],
+      "cast": {
+        "hero": {
+          "at": [
+            -1.4,
+            0,
+            7.8
+          ],
+          "expr": "scared",
+          "do": [
+            {
+              "do": "sneak",
+              "at": 0.1,
+              "to": [
+                -0.8,
+                0,
+                8.5
+              ],
+              "dur": 1.2
+            },
+            {
+              "do": "scared",
+              "at": "even someone's breathing.",
+              "dur": 0.7
+            }
+          ]
+        },
+        "creature": {
+          "at": [
+            2.4,
+            0,
+            5.4
+          ],
+          "expr": "eyeless",
+          "do": [
+            {
+              "do": "turn",
+              "at": "from streets away...",
+              "to": "hero",
+              "dur": 0.55
+            },
+            {
+              "do": "walk",
+              "at": "even someone's breathing.",
+              "to": [
+                1.4,
+                0,
+                7
+              ],
+              "dur": 1
+            }
+          ]
+        }
+      },
+      "camera": {
+        "on": "hero",
+        "shot": "medium",
+        "move": "orbit-right"
+      },
+      "fx": [
+        {
+          "shake": 0.08,
+          "at": "breathing."
+        },
+        {
+          "sfx": "grr",
+          "at": "breathing."
+        }
+      ]
+    },
+    {
+      "set": "street",
+      "mood": "night",
+      "lines": [
+        "One night, my sister",
+        "suddenly opened the front door",
+        "and walked outside."
+      ],
+      "cast": {
+        "sister": {
+          "at": [
+            -2.1,
+            0,
+            7.5
+          ],
+          "expr": "happy",
+          "do": [
+            {
+              "do": "walk",
+              "at": "suddenly opened the front door",
+              "to": [
+                -0.2,
+                0,
+                8.4
+              ],
+              "dur": 1.1
+            },
+            {
+              "do": "turn",
+              "at": "and walked outside.",
+              "to": "right",
+              "dur": 0.4
+            }
+          ]
+        },
+        "hero": {
+          "at": [
+            1.4,
+            0,
+            8.2
+          ],
+          "expr": "surprised",
+          "do": [
+            {
+              "do": "look",
+              "at": 0.1,
+              "dur": 0.6
+            },
+            {
+              "do": "run",
+              "at": "and walked outside.",
+              "to": [
+                0.8,
+                0,
+                8.3
+              ],
+              "dur": 0.8
+            }
+          ]
+        }
+      },
+      "camera": {
+        "on": "sister",
+        "shot": "full",
+        "move": "track-left"
+      },
+      "fx": [
+        {
+          "sfx": "thud",
+          "at": "suddenly opened the front door"
+        }
+      ]
+    },
+    {
+      "set": "bedroom",
+      "mood": "night",
+      "lines": [
+        "I checked the clock.",
+        "9:59 PM."
+      ],
+      "cast": {
+        "hero": {
+          "spot": "bedside",
+          "expr": "shock",
+          "do": [
+            {
+              "do": "look",
+              "at": 0.1,
+              "dur": 0.4
+            },
+            {
+              "do": "point",
+              "dir": "up",
+              "at": "9:59 PM.",
+              "dur": 0.5
+            },
+            {
+              "do": "run",
+              "at": "9:59 PM.",
+              "to": "door",
+              "dur": 0.65
+            }
+          ]
+        }
+      },
+      "camera": {
+        "on": "hero",
+        "shot": "close",
+        "move": "crash"
+      },
+      "fx": [
+        {
+          "icon": "clock",
+          "on": "hero",
+          "at": "9:59 PM.",
+          "dur": 0.9
+        },
+        {
+          "punch": 0.18,
+          "at": "9:59 PM."
+        }
+      ]
+    },
+    {
+      "set": "street",
+      "mood": "night",
+      "lines": [
+        "I ran after her,",
+        "desperately trying",
+        "to bring her back."
+      ],
+      "cast": {
+        "hero": {
+          "at": [
+            -2.2,
+            0,
+            7.5
+          ],
+          "expr": "scared",
+          "do": [
+            {
+              "do": "run",
+              "at": 0.05,
+              "to": [
+                0.5,
+                0,
+                8.3
+              ],
+              "dur": 1.25
+            }
+          ]
+        },
+        "sister": {
+          "at": [
+            1.6,
+            0,
+            8.2
+          ],
+          "expr": "blank",
+          "do": [
+            {
+              "do": "walk",
+              "at": 0.1,
+              "to": [
+                2.4,
+                0,
+                7
+              ],
+              "dur": 1
+            },
+            {
+              "do": "turn",
+              "at": "to bring her back.",
+              "to": "hero",
+              "dur": 0.45
+            }
+          ]
+        }
+      },
+      "camera": {
+        "on": "hero",
+        "shot": "full",
+        "move": "track-right"
+      },
+      "fx": [
+        {
+          "shake": 0.08,
+          "at": "ran after her,"
+        }
+      ]
+    },
+    {
+      "set": "street",
+      "mood": "night",
+      "lines": [
+        "Then the clock struck 10.",
+        "A strange sound",
+        "came from behind the trees."
+      ],
+      "cast": {
+        "hero": {
+          "at": [
+            0.2,
+            0,
+            8.1
+          ],
+          "expr": "scared",
+          "do": [
+            {
+              "do": "look",
+              "at": "Then the clock struck 10.",
+              "dur": 0.3
+            },
+            {
+              "do": "look",
+              "at": "came from behind the trees.",
+              "dur": 0.6
+            }
+          ]
+        },
+        "sister": {
+          "at": [
+            2.2,
+            0,
+            7.6
+          ],
+          "expr": "blank",
+          "do": [
+            {
+              "do": "look",
+              "at": "Then the clock struck 10.",
+              "dur": 0.25
+            }
+          ]
+        },
+        "creature": {
+          "at": [
+            -2.8,
+            0,
+            3
+          ],
+          "expr": "eyeless",
+          "do": [
+            {
+              "do": "turn",
+              "at": "A strange sound",
+              "to": "hero",
+              "dur": 0.5
+            }
+          ]
+        }
+      },
+      "camera": {
+        "on": "hero",
+        "shot": "medium",
+        "angle": "low",
+        "move": "handheld"
+      },
+      "fx": [
+        {
+          "sfx": "alert",
+          "at": "Then the clock struck 10."
+        },
+        {
+          "shake": 0.12,
+          "at": "struck 10."
+        }
+      ]
+    },
+    {
+      "set": "farm",
+      "mood": "night",
+      "lines": [
+        "My sister stopped moving.",
+        "I grabbed her hand",
+        "and whispered, 'Don't breathe.'"
+      ],
+      "cast": {
+        "hero": {
+          "at": [
+            -0.7,
+            0,
+            8
+          ],
+          "expr": "scared",
+          "do": [
+            {
+              "do": "sneak",
+              "at": 0.1,
+              "to": [
+                0.4,
+                0,
+                8.2
+              ],
+              "dur": 0.8
+            },
+            {
+              "do": "hug",
+              "at": "I grabbed her hand",
+              "dur": 0.7
+            },
+            {
+              "do": "look",
+              "at": "Don't breathe.",
+              "dur": 0.5
+            }
+          ]
+        },
+        "sister": {
+          "at": [
+            1.2,
+            0,
+            8.1
+          ],
+          "expr": "blank",
+          "do": [
+            {
+              "do": "look",
+              "at": 0.1,
+              "dur": 0.2
+            },
+            {
+              "do": "turn",
+              "at": "I grabbed her hand",
+              "to": "hero",
+              "dur": 0.4
+            }
+          ]
+        },
+        "creature": {
+          "at": [
+            -1.5,
+            0,
+            -1.5
+          ],
+          "expr": "eyeless",
+          "do": [
+            {
+              "do": "walk",
+              "at": "Don't breathe.",
+              "to": [
+                -0.8,
+                0,
+                4.8
+              ],
+              "dur": 1.8
+            }
+          ]
+        }
+      },
+      "camera": {
+        "on": "hero",
+        "shot": "medium",
+        "move": "push"
+      },
+      "fx": [
+        {
+          "sfx": "whoosh",
+          "at": "Don't breathe."
+        },
+        {
+          "shake": 0.06,
+          "at": "stopped moving."
+        }
+      ]
+    },
+    {
+      "set": "farm",
+      "mood": "night",
+      "lines": [
+        "But then she turned toward me.",
+        "And whispered...",
+        "You shouldn't have followed me.",
+        "I'm not your sister."
+      ],
+      "cast": {
+        "hero": {
+          "at": [
+            -0.6,
+            0,
+            8.2
+          ],
+          "expr": "shock",
+          "do": [
+            {
+              "do": "turn",
+              "at": "But then she turned toward me.",
+              "to": "sister",
+              "dur": 0.5
+            },
+            {
+              "do": "tremble",
+              "at": "And whispered...",
+              "dur": 1
+            }
+          ]
+        },
+        "sister": {
+          "at": [
+            0.9,
+            0,
+            8.1
+          ],
+          "expr": "evil",
+          "do": [
+            {
+              "do": "turn",
+              "at": "But then she turned toward me.",
+              "to": "hero",
+              "dur": 0.55
+            },
+            {
+              "do": "look",
+              "at": "You shouldn't have followed me.",
+              "dur": 0.7
+            },
+            {
+              "do": "laugh",
+              "at": "I'm not your sister.",
+              "dur": 0.7
+            }
+          ]
+        },
+        "creature": {
+          "at": [
+            -2.4,
+            0,
+            4
+          ],
+          "expr": "eyeless",
+          "do": [
+            {
+              "do": "look",
+              "at": "I'm not your sister.",
+              "dur": 0.7
+            }
+          ]
+        }
+      },
+      "camera": {
+        "on": "sister",
+        "shot": "close",
+        "angle": "low",
+        "move": "crash"
+      },
+      "fx": [
+        {
+          "glint": "sister",
+          "at": "I'm not your sister."
+        },
+        {
+          "punch": 0.2,
+          "at": "I'm not your sister."
+        },
+        {
+          "sfx": "glitch",
+          "at": "I'm not your sister."
+        }
+      ],
+      "hold": 0.6
+    }
+  ]
+}
