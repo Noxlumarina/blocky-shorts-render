@@ -21,3 +21,4 @@ for(const s of [-1,1]){const a=new THREE.Group();a.position.set(s*.82,2.82,0);av
 window.renderFrame=n=>{const t=n/30;avatar.position.z=1.8-t*1.15;avatar.position.y=Math.abs(Math.sin(t*Math.PI*2))*.055;arms[0].rotation.x=Math.sin(t*Math.PI*2*1.2)*.48;arms[1].rotation.x=-Math.sin(t*Math.PI*2*1.2)*.48;legs[0].rotation.x=-Math.sin(t*Math.PI*2*1.2)*.48;legs[1].rotation.x=Math.sin(t*Math.PI*2*1.2)*.48;renderer.render(scene,camera);return renderer.domElement.toDataURL('image/png');};
 window.renderFrame(0);window.ready=true;
 </script></body></html>
+<!-- 3D vertical street test scene -->
